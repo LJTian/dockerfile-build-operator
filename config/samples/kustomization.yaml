@@ -1,0 +1,4 @@
+## Append samples of your project ##
+resources:
+- dockerfile-build-operator_v1alpha1_dockerfilebuild.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

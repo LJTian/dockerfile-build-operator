@@ -1,0 +1,9 @@
+apiVersion: dockerfile-build-operator.ljtian.github.io/v1alpha1
+kind: DockerfileBuild
+metadata:
+  labels:
+    app.kubernetes.io/name: dockerfile-build-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: dockerfilebuild-sample
+spec:
+  # TODO(user): Add fields here
