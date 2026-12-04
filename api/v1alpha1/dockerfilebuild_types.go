@@ -33,7 +33,34 @@ type DockerfileBuildSpec struct {
 
 	// foo is an example field of DockerfileBuild. Edit dockerfilebuild_types.go to remove/update
 	// +optional
-	Foo *string `json:"foo,omitempty"`
+	// Foo *string `json:"foo,omitempty"`
+	
+	// +kubebuilder:validation:Required
+	Git GitSource `json:"git"`  // 代码仓库
+	
+	// +kubebuilder:validation:Required
+	DockerfilePath string `json:"dockerfile"` // Dockerfile 文件路径
+	// +kubebuilder:default="."
+	// +optional
+	Context string `json:"context,omitempty"` // 上下文路径
+
+	// +optional
+	BuildArgs map[string]string `json:"buildArgs,omitempty"` // 构建参数
+
+	// +kubebuilder:validation:Required
+	Output BuildOutput `json:"output"` // 输出
+
+	// +optional
+	Builder BuilderConfig `json:"builder,omitempty"` // 构建器配置
+
+	// +kubebuilder:default=900
+	// +optional
+	TimeoutSeconds int32 `json:"timeoutSeconds,omitempty"` // 超时时间
+	// +kubebuilder:default=3600
+	// +optional
+	TTLSecondsAfterFinished int32 `json:"ttlSecondsAfterFinished,omitempty"` // 完成后的 TTL 时间
+	// +optional
+	ServiceAccountName 	string `json:"serviceAccountName,omitempty"` // 服务账号
 }
 
 // DockerfileBuildStatus defines the observed state of DockerfileBuild.
@@ -51,12 +78,26 @@ type DockerfileBuildStatus struct {
 	// - "Available": the resource is fully functional
 	// - "Progressing": the resource is being created or updated
 	// - "Degraded": the resource failed to reach or maintain its desired state
-	//
-	// The status of each condition is one of True, False, or Unknown.
+
+	ObservedGeneration int64 `json:"observedGeneration,omitempty"` // 观察到的生成
+
+	// +kubebuilder:validation:Enum=Pending;Running;Succeeded;Failed;Unknown
+	Phase 	string `json:"phase,omitempty"`
+	Reason 	string `json:"reason,omitempty"` // 原因
+	Message string `json:"message,omitempty"` // 消息
+
+	JobRef *JobReference `json:"jobRef,omitempty"`
+
+	Image 	string `json:"image,omitempty"` // 镜像
+	Digest string `json:"digest,omitempty"` // 摘要	镜像摘要
+
+	StartTime *metav1.Time `json:"startTime,omitempty"` // 开始时间
+	CompletionTime *metav1.Time `json:"completionTime,omitempty"` // 完成时间
+
 	// +listType=map
 	// +listMapKey=type
 	// +optional
-	Conditions []metav1.Condition `json:"conditions,omitempty"`
+	Conditions []metav1.Condition `json:"conditions,omitempty"` // 条件
 }
 
 // +kubebuilder:object:root=true
