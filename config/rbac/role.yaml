@@ -1,11 +1,32 @@
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  labels:
-    app.kubernetes.io/name: dockerfile-build-operator
-    app.kubernetes.io/managed-by: kustomize
   name: manager-role
 rules:
-- apiGroups: [""]
-  resources: ["pods"]
-  verbs: ["get", "list", "watch"]
+- apiGroups:
+  - dockerfile-build-operator.ljtian.github.io
+  resources:
+  - dockerfilebuilds
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - dockerfile-build-operator.ljtian.github.io
+  resources:
+  - dockerfilebuilds/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - dockerfile-build-operator.ljtian.github.io
+  resources:
+  - dockerfilebuilds/status
+  verbs:
+  - get
+  - patch
+  - update
